@@ -8,7 +8,7 @@ import (
 	"time"
 
 	"github.com/cli/oauth"
-	"github.com/google/go-github/v92/github"
+	"github.com/google/go-github/v93/github"
 	"go.zcy.dev/gmg/internal/storage"
 	"golang.org/x/oauth2"
 )
@@ -103,8 +103,8 @@ func createRepoWithContext(ctx context.Context, name string) error {
 	}
 
 	org := os.Getenv("GITHUB_ORG")
-	repo, _, err := client.Repositories.Create(ctx, org, &github.Repository{
-		Name: &name,
+	repo, _, err := client.Repositories.Create(ctx, org, github.CreateRepositoryRequest{
+		Name: name,
 	})
 	if err != nil {
 		fmt.Println("Failed to create repository:", err)
