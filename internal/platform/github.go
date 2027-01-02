@@ -8,9 +8,8 @@ import (
 	"time"
 
 	"github.com/cli/oauth"
-	"github.com/google/go-github/v93/github"
+	"github.com/google/go-github/v94/github"
 	"go.zcy.dev/gmg/internal/storage"
-	"golang.org/x/oauth2"
 )
 
 // Login obtains OAuth tokens from GitHub
@@ -92,12 +91,10 @@ func createRepoWithContext(ctx context.Context, name string) error {
 		return errors.New("not authenticated")
 	}
 
-	ts := oauth2.StaticTokenSource(
-		&oauth2.Token{AccessToken: accessToken.Token},
+	client, err := github.NewClient(
+		github.WithAuthToken(accessToken.Token),
+		github.WithEnvProxy(),
 	)
-	tc := oauth2.NewClient(ctx, ts)
-
-	client, err := github.NewClient(github.WithHTTPClient(tc))
 	if err != nil {
 		return err
 	}
